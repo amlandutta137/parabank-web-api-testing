@@ -29,15 +29,14 @@ REST API testing was performed using Postman to validate banking-related API ope
 
 **API Test Scenarios:**
 
-1. Get Customer Data
-2. Get Customer Details
-3. Create New Account
-4. Get Customer Accounts
-5. Get Account Details
-6. Get Account Transactions
-7. Transfer Funds
-8. Bill Pay
-9. Find Transactions
+1. Get Customer Details
+2. Create New Account
+3. Get Customer Accounts
+4. Get Account Details
+5. Get Account Transactions
+6. Transfer Funds
+7. Bill Pay
+8. Find Transactions
 
 **Total API Test Cases:** 9  
 **Passed:** 9  
@@ -122,7 +121,15 @@ The workbook contains test scenarios, test steps, test data, expected and actual
 - Test Execution Summary
 - Bug Report
 - Jira Task and Defect Tracking
-- Project Summary
+- Testing Evidence Screenshots
+
+## Project Files & Evidence
+
+- [Postman API Testing Collection](./postman/ParaBank_API_Testing.postman_collection.json)
+- [Test Documentation – Excel Workbook](./test-documentation/)
+- [Detailed Bug Report](./bug-reports/Bug_Report.md)
+- [Jira Task and Defect Tracking Documentation](./jira-documentation/)
+- [Testing Evidence Screenshots](./screenshots/)
 
 ## Project Status
 
@@ -130,8 +137,6 @@ API testing, manual web application testing, test execution documentation, and J
 
 Developer-side bug resolution and subsequent retesting are pending.
 
-Disclaimer
+## Disclaimer
 
-ParaBank is a demo banking application used for testing and learning purposes. This project demonstrates practical software testing activities and does not involve the development of the application or its APIs.
-
-ParaBank is a demo banking application used for testing and learning purposes. This project demonstrates practical software testing activities and does not involve the development of the application or its APIs.
+ParaBank is a demo banking application used for testing and learning purposes. This project demonstrates practical software testing activities. The application and APIs were not developed by the project author.
