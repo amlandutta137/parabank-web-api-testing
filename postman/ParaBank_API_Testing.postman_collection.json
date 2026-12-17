@@ -1,0 +1,396 @@
+{
+  "info": {
+    "_postman_id": "d6f778e0-d0ca-479d-950a-cf8f22f5a4bb",
+    "name": "ParaBank-Banking Application API Testing",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60811309",
+    "_collection_link": "https://go.postman.co/collection/60811309-d6f778e0-d0ca-479d-950a-cf8f22f5a4bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/login/john/demo",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "login",
+            "john",
+            "demo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create New Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"New account ID is present\", function () {",
+              "    pm.expect(pm.response.text()).to.match(/<id>\\d+<\\/id>/);",
+              "});",
+              "",
+              "pm.test(\"Account type is present\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"SAVINGS\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/createAccount?customerId=12212&newAccountType=1&fromAccountId=13344",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "createAccount"
+          ],
+          "query": [
+            {
+              "key": "customerId",
+              "value": "12212"
+            },
+            {
+              "key": "newAccountType",
+              "value": "1"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "13344"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/customers/12212/accounts",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "customers",
+            "12212",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Account Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Account ID is present\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<id>13788</id>\");",
+              "});",
+              "",
+              "pm.test(\"Account type is Savings\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"SAVINGS\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/accounts/13788",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "accounts",
+            "13788"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Account Transactions",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Transaction ID is present\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<id>14809</id>\");",
+              "});",
+              "",
+              "pm.test(\"Account ID is correct\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<accountId>13788</accountId>\");",
+              "});",
+              "",
+              "pm.test(\"Transaction type is Credit\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<type>Credit</type>\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/accounts/13788/transactions",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "accounts",
+            "13788",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Bill Pay",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Test Payee\",\r\n  \"address\": {\r\n    \"street\": \"Park Street\",\r\n    \"city\": \"Kolkata\",\r\n    \"state\": \"West Bengal\",\r\n    \"zipCode\": \"700016\"\r\n  },\r\n  \"phoneNumber\": \"9876543210\",\r\n  \"accountNumber\": \"123456789\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/billpay?accountId=36543&amount=10",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "billpay"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "36543"
+            },
+            {
+              "key": "amount",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find Transactions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/accounts/13788/transactions",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "accounts",
+            "13788",
+            "transactions"
+          ],
+          "query": [
+            {
+              "key": "amount",
+              "value": "100",
+              "disabled": true
+            },
+            {
+              "key": "type",
+              "value": "Credit",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transfer Funds",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://parabank.parasoft.com/parabank/services/bank/transfer?fromAccountId=13788&toAccountId=13344&amount=1",
+          "protocol": "https",
+          "host": [
+            "parabank",
+            "parasoft",
+            "com"
+          ],
+          "path": [
+            "parabank",
+            "services",
+            "bank",
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "13788"
+            },
+            {
+              "key": "toAccountId",
+              "value": "13344"
+            },
+            {
+              "key": "amount",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
